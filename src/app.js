@@ -246,5 +246,14 @@ async function start(){
  $('start').hidden=true;
  window.rideState=()=>({auto,paused,q,step,time:clock,pos:cam.position.toArray(),rotation:[cam.rotation.x,cam.rotation.y,cam.rotation.z],audio:audioOn,trees:trees.size})
 }
-window.readyFlight=start().catch(e=>{fail('启动失败。请使用支持 WebGL 2 的 Chrome、Edge 或 Safari，并开启硬件加速。');console.error(e);throw e});
+function enterFlight(){
+ $('cover').hidden=true;
+ $('start').hidden=false;
+ window.readyFlight=start().catch(e=>{
+   fail('启动失败。请使用支持 WebGL 2 的 Chrome、Edge 或 Safari，并开启硬件加速。');
+   console.error(e);throw e;
+ });
+}
+if(filming)enterFlight();
+else $('enter-flight').addEventListener('click',enterFlight,{once:true});
 })();

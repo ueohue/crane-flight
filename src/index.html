@@ -1,6 +1,26 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>鹤渡 · 云外钟声</title>
+<meta name="description" content="第一视角骑鹤，掠过巨莲、山寺与云上天宫。">
+<meta property="og:title" content="鹤渡 · 云外钟声">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crane-flight.pages.dev/">
+<meta property="og:description" content="第一视角骑鹤，掠过巨莲、山寺与云上天宫。">
+<meta property="og:image" content="https://crane-flight.pages.dev/cover.jpg">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="从白鹤背上望向晨光中的巨莲水峡">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://crane-flight.pages.dev/cover.jpg">
 <style>
+#cover {position:fixed;inset:0;z-index:11;display:flex;align-items:flex-end;
+background:#10262a url("./cover.jpg") center center/cover no-repeat}
+#cover::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#071a20e8,transparent 56%)}
+.cover-copy{position:relative;margin:0 0 max(8vh,36px) max(5vw,24px);color:#fff7e6}
+.cover-copy h1{font:600 clamp(30px,6vw,78px)/1.08 var(--song);margin:0 0 18px;letter-spacing:.08em}
+.cover-actions{display:flex;flex-wrap:wrap;gap:12px}
+.cover-actions button,.cover-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:24px;text-decoration:none;color:inherit;border:1px solid #f6e4b7a6;background:#203839b3;font:inherit}
+.cover-actions button{background:#fff0c8;color:#142e2e}
+
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:dark;--pearl:#fffdf0;--gold:#ffe0a0;--ink:rgba(11,31,33,.53);--rim:1px solid #f3fcff40;--g:clamp(15px,2.6vw,46px);--song:"Songti SC","Noto Serif SC","STSong","SimSun",serif}
 body{background:#12282b;color:var(--pearl);font:14px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;margin:0;touch-action:none}
@@ -85,10 +105,13 @@ small a{color:inherit}#info small{display:block;opacity:.8;margin-top:13px;font-
 <dl><div><dt>向前 / 后退</dt><dd>W / S</dd></div><div><dt>左右转向</dt><dd>A / D 或 ← →</dd></div><div><dt>仰头 / 俯冲</dt><dd>↑ ↓ 或拖动画面</dd></div><div><dt>垂直升降</dt><dd>E / Q</dd></div><div><dt>加速</dt><dd>按住 Shift</dd></div><div><dt>巡游 / 自由接管</dt><dd>空格 / 移动键</dd></div><div><dt>返回起点 / 暂停</dt><dd>R / P</dd></div><div><dt>隐藏界面 / 恢复</dt><dd>H 或轻点画面</dd></div></dl>
 <p>可从四处景点出发，翻山时最低高度会随地形抬升。滚轮设定巡航空速，Esc 取消。触屏左杆前后飞行和转向，右侧拖动看向，箭头升降。巡游结束后可自由飞行。</p>
 <small>配乐 · PeriTune《<a href="https://peritune.com/blog/2020/06/05/shenxian/" target="_blank" rel="noopener">Shenxian</a>》节选重混 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><br>风声、钟声、翼声 · Thimras / PWL / AntumDeluge · CC0</small>
-<p><a style="color:inherit" href="./flight.mp4" target="_blank" rel="noopener">观看 48 秒成片 ↗</a>　·　<a style="color:inherit" href="./credits.md" target="_blank" rel="noopener">素材署名 ↗</a></p>
+<p><a style="color:inherit" href="./watch.html" target="_blank" rel="noopener">观看 48 秒成片 ↗</a>　·　<a style="color:inherit" href="./credits.md" target="_blank" rel="noopener">素材署名 ↗</a></p>
 </aside>
 </div>
-<div id="start"><b>鹤渡</b><p>莲峡　·　山寺　·　云阙</p></div><div id="fail" hidden></div>
+<section id="cover" aria-labelledby="cover-title">
+<div class="cover-copy"><h1 id="cover-title">鹤渡 · 云外钟声</h1>
+<div class="cover-actions"><button id="enter-flight" type="button">进入骑鹤世界</button><a href="./watch.html">观看 48 秒成片</a></div></div></section>
+<div id="start" hidden><b>鹤渡</b><p>莲峡　·　山寺　·　云阙</p></div><div id="fail" hidden></div>
 <audio preload="none" loop id="music" src="data:audio/mp4;base64,@@music@@"></audio>
 <!--flight-->
 </body></html>
