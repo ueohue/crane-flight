@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>鹤渡 · 云外钟声</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;--pearl:#fffdf0;--gold:#ffe0a0;--ink:rgba(11,31,33,.53);--rim:1px solid #f3fcff40;--g:clamp(15px,2.6vw,46px);--song:"Songti SC","Noto Serif SC","STSong","SimSun",serif}
+body{background:#12282b;color:var(--pearl);font:14px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;margin:0;touch-action:none}
+button{font:inherit;color:inherit;background:none;cursor:pointer;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none;vertical-align:middle}
+#view,#veil,#hud,#start,#fail{position:fixed;inset:0;margin:0;height:100%;width:100%}
+#view{touch-action:none;display:block;cursor:grab;outline:0}
+#view:active{cursor:grabbing}#veil{background:linear-gradient(#07191e52,transparent 20%,transparent 75%,#0a1d2655);pointer-events:none}
+#hud{pointer-events:none;text-shadow:0 1px 5px #0c202992;transition:opacity .4s}
+#hud button,#hud input,.box,.touch{pointer-events:auto}
+.clean #hud,.clean #veil{opacity:0}.clean #hud *,.clean #veil{pointer-events:none!important}
+header,.foot{display:flex;align-items:center;justify-content:space-between;position:absolute;left:var(--g);right:var(--g)}
+header{top:max(env(safe-area-inset-top),var(--g));align-items:flex-start}
+.brand{display:flex;gap:13px;align-items:center}
+.brand b{font:600 29px/1.08 var(--song);letter-spacing:.17em}
+.brand small{display:block;letter-spacing:.35em;font:500 12px/1.3 var(--song);margin-top:7px;letter-spacing:.35em}
+.seal{color:#fff1cb;background:#aa452fdd;box-shadow:0 1px 8px #13232329;display:grid;place-items:center;border-radius:50%;width:44px;height:44px;border:1px solid #f1ddacaa}
+.seal svg{width:34px;height:34px}
+.pill,.box{background:var(--ink);border:var(--rim);box-shadow:0 4px 18px #02151419;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pill{border-radius:30px;padding:4px;display:flex;align-items:center;gap:1px}
+.pill button{height:35px;min-width:37px;border-radius:23px;transition:.2s}
+.pill button:hover,.box button:hover{background:#ffffff22}
+.pill button[aria-pressed=true]{color:#ffd993;background:#ffe6b022}
+#q{padding:0 10px;font-size:12px;letter-spacing:.09em}
+.line{height:16px;width:1px;background:#ffffff47;margin:0 3px}
+#tools{display:flex;gap:8px}
+.foot{bottom:max(env(safe-area-inset-bottom),var(--g));align-items:flex-end}
+#metric{display:flex;gap:17px;align-items:center;min-width:160px}
+#metric em{font:500 11px system-ui;opacity:.84;letter-spacing:2px;display:block;font-style:normal}
+#metric b{font:400 24px/1.35 Georgia,serif;font-variant-numeric:tabular-nums}
+#metric span{margin-left:4px;font-size:11px;opacity:.78}
+#dest{position:absolute;left:50%;transform:translateX(-50%);bottom:0;gap:4px}
+#dest button{padding:0 14px;white-space:nowrap;letter-spacing:.105em;font-size:13px}
+#dest .active{background:#ffedc6;color:#223337;text-shadow:none}
+#dest button i{font:normal 11px Georgia;color:var(--gold)}#dest .active i{color:#875635}
+#cruise{height:44px;padding:0 20px;font-weight:550;border-radius:30px;letter-spacing:.125em}
+#cruise svg{width:15px;fill:currentColor}
+#cruise:hover{background:#1b3c42ce}
+#tips,#toast,#paused{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;letter-spacing:.06em}
+#tips,#toast{bottom:calc(var(--g) + 66px);font-size:12px;background:#1027289c;border-radius:28px;padding:8px 17px;transition:opacity .68s}
+#toast{opacity:0;background:#132c32cc}
+#paused{top:47%;display:none;font:20px var(--song);letter-spacing:.14em}
+kbd{display:inline-block;padding:2px 5px;border-radius:4px;border:1px solid #ffffff65;box-shadow:0 1.4px #fff4;font:500 11px system-ui;line-height:1.24}
+#progress{position:absolute;bottom:0;height:2px;background:#ffe39a}
+#info{position:absolute;right:var(--g);top:calc(var(--g) + 58px);padding:21px 23px;border-radius:18px;width:330px;max-width:90vw;max-height:calc(100dvh - var(--g) - 90px);overflow:auto;background:#102529e8;touch-action:pan-y}
+[hidden]{display:none!important}
+h3{margin:0 0 16px;font:600 21px var(--song);letter-spacing:.13em}
+dl{margin:10px 0 0}dl div{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #ffffff21;font-size:13px}
+dd{margin:0}#close{position:absolute;top:14px;right:14px;padding:7px;border-radius:50%}
+small a{color:inherit}#info small{display:block;opacity:.8;margin-top:13px;font-size:11px}#info p{font-size:12px}
+#start,#fail{z-index:10;display:grid;place-content:center;text-align:center;padding:10vw;background:radial-gradient(ellipse at 30% 40%,#486664,#142d33 70%);transition:opacity .5s;letter-spacing:.14em}
+#start b{font:36px var(--song);letter-spacing:.28em}#start p{font:14px var(--song);animation:lit 1.25s infinite alternate}
+@keyframes lit{from{opacity:.5}to{opacity:1}}
+.touch{display:none}.touching .touch{position:absolute;display:flex;bottom:calc(var(--g) + 76px)}
+#joy{width:98px;height:98px;align-items:center;justify-content:center;border:var(--rim);background:#0f222944;border-radius:50%;left:var(--g);touch-action:none}#joy i{width:37px;height:37px;border-radius:50%;background:#fff4;border:1px solid #fff7}
+#rocker{right:var(--g);gap:10px;flex-direction:column}#rocker button{width:46px;height:46px;touch-action:none}
+@media(max-width:800px){.brand b{font-size:22px}.brand small{font-size:10px}.seal{width:35px;height:35px}.seal svg{width:27px;height:27px}
+#dest button{padding:0 9px;font-size:12px}#metric{gap:7px;min-width:90px}#metric b{font-size:17px}#metric span{font-size:10px}
+#cruise{padding:0 14px;font-size:12px;height:39px}#tips{font-size:11px}}
+@media(max-width:646px){#dest{bottom:55px}.touching .touch{bottom:128px}#tips,#toast{bottom:245px;max-width:88vw;text-align:center;white-space:normal}.seal{display:none}.brand small{display:none}.brand{margin-top:11px}#tools{gap:2px}#tools button{min-width:31px;height:32px}#q{padding:0 4px}.line{display:none}}
+@media(max-height:500px){#tips,#toast{bottom:74px}.touching .touch{bottom:67px}#joy{width:76px;height:76px}#rocker button{height:35px;width:35px}.touching #tips{display:none}}
+</style></head><body>
+<canvas id="view" tabindex="0" aria-label="鹤渡第一人称三维飞行。拖动转向，W 前进，空格自动巡游。"></canvas>
+<div id="veil"></div>
+<div id="hud">
+<header>
+<div class="brand"><div class="seal"><svg viewBox="0 0 44 44"><path d="M4 13q11 5 17 14Q26 13 40 9M7 18q10 3 13 11m6-7q8-6 11-7M15 32l7-5 4-8 3-2 3 1M8 28l8-2" stroke-width="1.9"/></svg></div><div><b>鹤渡</b><small>云外钟声</small></div></div>
+<div class="pill" id="tools"><button id="q" title="切换画质" aria-label="切换画质">均衡</button><span class="line"></span>
+<button id="sound" aria-label="音乐" title="音乐 M" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="muted" d="m16 10 5 5m0-5-5 5"/><path id="loud" d="M16 8q4 4 0 8m3-11q6 7 0 14" visibility="hidden"/></svg></button>
+<button id="fs" aria-label="全屏" title="全屏 F"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+<button id="eye" aria-label="隐藏界面" title="隐藏界面 H"><svg viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
+<button id="help" aria-label="操作说明" title="操作说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9c0-4 7-4 6-.3-.3 2.2-3 2.1-3 5.1M12 17v.1"/></svg></button></div></header>
+<div id="tips">拖动转向　 <kbd>W</kbd> 向前飞　 <kbd>Q</kbd> <kbd>E</kbd> 降低 / 升高　 <kbd>空格</kbd> 巡游</div>
+<div id="toast" role="status"></div><div id="paused">已暂停 · 按 P 继续</div>
+<div id="joy" class="touch"><i></i></div><div id="rocker" class="touch"><button id="up" class="pill" aria-label="上升">↑</button><button id="down" class="pill" aria-label="下降">↓</button></div>
+<div class="foot">
+<div id="metric"><div><em>高度</em><b id="alt">7</b><span>m</span></div><div><em>空速</em><b id="velocity">0</b><span>m/s</span></div></div>
+<nav id="dest" class="pill"><button data-site="0"><i>1</i>莲峡</button><button data-site="1"><i>2</i>山寺</button><button data-site="2"><i>3</i>云阙</button><button data-site="3"><i>4</i>天外</button></nav>
+<button class="pill" id="cruise"><svg viewBox="0 0 18 18"><path id="playicon" d="M4 3L15 9 4 15Z"/></svg><span>自动巡游</span></button></div><div id="progress"></div>
+<aside class="box" id="info" hidden><h3>驭鹤指南</h3><button id="close" aria-label="关闭">✕</button>
+<dl><div><dt>向前 / 后退</dt><dd>W / S</dd></div><div><dt>左右转向</dt><dd>A / D 或 ← →</dd></div><div><dt>仰头 / 俯冲</dt><dd>↑ ↓ 或拖动画面</dd></div><div><dt>垂直升降</dt><dd>E / Q</dd></div><div><dt>加速</dt><dd>按住 Shift</dd></div><div><dt>巡游 / 自由接管</dt><dd>空格 / 移动键</dd></div><div><dt>返回起点 / 暂停</dt><dd>R / P</dd></div><div><dt>隐藏界面 / 恢复</dt><dd>H 或轻点画面</dd></div></dl>
+<p>可从四处景点出发，翻山时最低高度会随地形抬升。滚轮设定巡航空速，Esc 取消。触屏左杆前后飞行和转向，右侧拖动看向，箭头升降。巡游结束后可自由飞行。</p>
+<small>配乐 · PeriTune《<a href="https://peritune.com/blog/2020/06/05/shenxian/" target="_blank" rel="noopener">Shenxian</a>》节选重混 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><br>风声、钟声、翼声 · Thimras / PWL / AntumDeluge · CC0</small>
+<p><a style="color:inherit" href="./flight.mp4" target="_blank" rel="noopener">观看 48 秒成片 ↗</a>　·　<a style="color:inherit" href="./credits.md" target="_blank" rel="noopener">素材署名 ↗</a></p>
+</aside>
+</div>
+<div id="start"><b>鹤渡</b><p>莲峡　·　山寺　·　云阙</p></div><div id="fail" hidden></div>
+<audio preload="none" loop id="music" src="data:audio/mp4;base64,@@music@@"></audio>
+<!--flight-->
+</body></html>
